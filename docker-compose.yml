@@ -1,0 +1,26 @@
+services:
+  backend-libery:
+    build: ./backend
+    container_name: backend-libery
+    restart: always
+    env_file:
+      - ./backend/.env
+    ports:
+      - "3000:3000"
+    networks:
+      - web-network
+
+  frontend-libery:
+    build: ./frontend
+    container_name: frontend-libery
+    restart: always
+    env_file:
+      - .frontend/.env
+    ports:
+      - "8080:80"
+    networks:
+      - web-network
+
+networks:
+  web-network:
+    driver: bridge
